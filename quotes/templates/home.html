@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+{% if ticker %}
+    {{ticker}}
+{% endif %}    
+
+    {% if api %}
+        {% if api == "Error..." %}
+            <div class="alert alert-danger">There was a problem with your ticker symbol, please try again...</div>
+        {% else %}
+            
+            <h1>{{ api.symbol }}</h1>
+            <hr>
+            <div class="stock-info">
+                <p><strong>Price:</strong> ${{ api.price }}</p>
+                <p><strong>Previous Close:</strong> ${{ api.prev_close }}</p>
+                <p><strong>Day High:</strong> ${{ api.high }}</p>
+                <p><strong>Day Low:</strong> ${{ api.low }}</p>
+                <p><strong>Volume:</strong> {{ api.volume }}</p>
+                <p><strong>Latest Trading Day:</strong> {{ api.last_day }}</p>
+                <p><strong>Change:</strong> 
+                    <span class="{% if '-' in api.change %}text-danger{% else %}text-success{% endif %}">
+                         {{ api.change }} ({{ api.percent }})
+                    </span>
+                </p>
+            </div>
+
+        {% endif %}
+    {% endif %}
+
+{% endblock %}
